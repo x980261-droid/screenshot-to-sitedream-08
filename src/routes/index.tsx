@@ -79,6 +79,7 @@ const clients = [
   ["Розничная логистика", "Распределительные центры и склады класса A", "до 9% экономии бюджета СМР"],
   ["Гидроэнергетика", "ГЭС, гидротехнические сооружения, плотины", "0 аварийных замечаний при приемке"],
   ["Промышленная инфраструктура", "Заводы, производственные корпуса, технопарки", "−12% к итоговой смете"],
+  ["Частные заказчики и дольщики", "Приемка квартир в новостройках и по реновации, тепловизионное обследование, фиксация дефектов по Постановлению № 2380", "выявление скрытого брака на 150 000 – 450 000 ₽ до подписания акта"],
 ];
 
 const cases = [
@@ -272,12 +273,12 @@ function Index() {
       {/* Clients */}
       <section className="mx-auto max-w-7xl px-5 py-24">
         <SectionHead index="04" title="Клиенты и доверие" />
-        <div className="grid gap-px border bg-border md:grid-cols-3">
+        <div className="grid gap-px border bg-border md:grid-cols-2 xl:grid-cols-4">
           {clients.map(([t, d, f]) => (
-            <div key={t} className="bg-background p-8">
+            <div key={t} className="flex flex-col bg-background p-8">
               <h3 className="text-xl font-semibold">{t}</h3>
               <p className="mt-2 text-sm text-muted-foreground">{d}</p>
-              <div className="mt-6 border-t pt-4 font-mono text-sm text-safe">{f}</div>
+              <div className="mt-auto pt-6"><div className="border-t pt-4 font-mono text-sm text-safe">{f}</div></div>
             </div>
           ))}
         </div>
